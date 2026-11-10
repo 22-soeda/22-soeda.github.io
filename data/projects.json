@@ -1,6 +1,15 @@
 {
   "projects": [
     {
+      "slug": "petit-terra",
+      "title": "Petit Terra",
+      "summary": "苔の隣に置くだけで、水やりの頃合いを教えるテラリウムの蓋。蓋のファンでわざと湿度を乱し、元に戻る速さから乾き具合を読む。",
+      "thumbModern": "fig/home/petit-terra.jpg",
+      "thumbRetro": "",
+      "href": "projects/project.html",
+      "badges": ["Maker Faire Tokyo 2026 出展", "技育展 2026 決勝"]
+    },
+    {
       "slug": "robot",
       "title": "二足歩行ロボット大会「ROBO-ONE」への出場",
       "summary": "二足歩行ロボットの競技大会 ROBO-ONE に出場。メカニズムの設計・製作や競技会場での調整などに取り組む。",
@@ -30,15 +39,16 @@
       "summary": "ニコニコ超会議2026 のミニ四駆競技「超ニコ四駆」への参加。車両製作・調整および当日の取り組みを記録する。",
       "thumbModern": "fig/home/04_award.jpg",
       "thumbRetro": "",
-      "href": "projects/chokaigi-niko-yonku-2026.html"
+      "href": "projects/project.html"
     },
     {
       "slug": "hack1-grand-prix-2026",
       "title": "Hack-1 グランプリ2026",
       "summary": "ハッカソンへの参加を通じた、プロダクト開発とソフトスキルについての振り返り。",
-      "thumbModern": "fig/home/Hack1-modern.png",
+      "thumbModern": "fig/home/Hack1-modern.jpg",
       "thumbRetro": "fig/home/Hack1-retro.png",
-      "href": "projects/hack1-grand-prix-2026.html"
+      "href": "projects/hack1-grand-prix-2026.html",
+      "badges": ["セガサミーイノベーション賞"]
     },
     {
       "slug": "terackthon-10th",

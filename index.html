@@ -4,147 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yusuke Soeda - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css?v=20260428-1200">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css?v=20261109">
 </head>
-<body class="antialiased leading-relaxed">
+<body>
 
-    <button id="theme-toggle-btn" class="custom-btn fixed bottom-6 right-6 z-50 px-5 py-3 font-bold tracking-wider flex items-center justify-center">
-        <span id="btn-icon">🎮</span>
-    </button>
-
-    <header class="sticky top-0 z-40 custom-header">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center gap-4">
-            <div class="flex items-center gap-4 md:gap-6">
-                <div class="font-bold text-xl md:text-2xl tracking-widest whitespace-nowrap">YUSUKE SOEDA</div>
-                <div id="visitor-counter" class="hidden sm:flex flex-col items-start gap-1">
-                    <span class="text-[10px] tracking-widest">VISITORS</span>
-                    <img id="visitor-counter-img"
-                         class="visitor-counter-img"
-                         data-counter-url="https://count.getloli.com/@22-soeda-portfolio"
-                         data-theme-modern="rule34"
-                         data-theme-retro="rule34"
-                         alt="訪問者カウンタ"
-                         width="120"
-                         height="32"
-                         decoding="async">
-                </div>
-            </div>
-            <nav class="space-x-4 md:space-x-8 text-sm md:text-base font-bold">
-                <a href="#about" class="hover:opacity-60 transition-opacity">ABOUT</a>
-                <a href="#skills" class="hover:opacity-60 transition-opacity">SKILLS</a>
-                <a href="#history" class="hover:opacity-60 transition-opacity">HISTORY</a>
-                <a href="#projects" class="hover:opacity-60 transition-opacity">PROJECTS</a>
-                <a href="#memos" class="hover:opacity-60 transition-opacity">MEMOS</a>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__name" href="#top">YUSUKE SOEDA</a>
+            <nav class="site-nav" aria-label="ページ内">
+                <a href="#about">ABOUT</a>
+                <a href="#skills">SKILLS</a>
+                <a href="#history">HISTORY</a>
+                <a href="#projects">PROJECTS</a>
+                <a href="#memos">MEMO</a>
             </nav>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6 py-16 space-y-24">
+    <main id="top">
 
-        <section id="about">
-            <h2 class="text-2xl font-bold custom-title mb-8">ABOUT ME</h2>
-            <div class="custom-card p-8 flex flex-col md:flex-row gap-8 items-center md:items-start">
-                <div class="profile-secret-box w-40 md:w-56 aspect-[3/4] flex-shrink-0" id="profile-secret-box">
-                    <a href="game.html" class="secret-game-btn" id="secret-game-btn" aria-label="隠しゲームを開始">
-                        <span aria-hidden="true">🛸</span>
-                    </a>
-                    <div class="profile-slide-layer overflow-hidden bg-white" id="profile-slide-layer" style="border-radius: var(--border-radius); border: var(--border-width) solid var(--border-color);">
-                        <img src="fig/home/profile-modern.jpg" alt="プロフィール画像" class="img-modern w-full h-full object-cover" draggable="false">
-                        <img src="fig/home/profile-retro.png" alt="ドット絵プロフィール" class="img-retro w-full h-full object-cover" draggable="false">
+        <section id="about" class="about">
+            <div class="container about__inner">
+                <div class="section-heading">
+                    <h2 class="about__title">ABOUT ME</h2>
+                    <div class="pixel-title">
+                        <svg class="pixel-title__fixed" width="176" height="28" viewBox="0 0 44 7" aria-hidden="true">
+                            <path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM26 1h1v1h-1zM26 2h1v1h-1zM26 3h1v1h-1zM26 4h1v1h-1zM26 5h1v1h-1zM26 6h1v1h-1zM33 0h1v1h-1zM37 0h1v1h-1zM33 1h1v1h-1zM34 1h1v1h-1zM36 1h1v1h-1zM37 1h1v1h-1zM33 2h1v1h-1zM35 2h1v1h-1zM37 2h1v1h-1zM33 3h1v1h-1zM35 3h1v1h-1zM37 3h1v1h-1zM33 4h1v1h-1zM37 4h1v1h-1zM33 5h1v1h-1zM37 5h1v1h-1zM33 6h1v1h-1zM37 6h1v1h-1zM40 6h1v1h-1zM41 6h1v1h-1zM42 6h1v1h-1zM43 6h1v1h-1z"/>
+                        </svg>
+                        <span class="ufo-letter" data-letter="O" style="--home-x: 48px" aria-hidden="true">
+                            <svg width="20" height="28" viewBox="0 0 5 7"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z"/></svg>
+                        </span>
+                        <span class="ufo-letter" data-letter="U" style="--home-x: 72px" aria-hidden="true">
+                            <svg width="20" height="28" viewBox="0 0 5 7"><path d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z"/></svg>
+                        </span>
+                        <span class="ufo-letter" data-letter="F" style="--home-x: 156px" aria-hidden="true">
+                            <svg width="20" height="28" viewBox="0 0 5 7"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1z"/></svg>
+                        </span>
+                        <a id="ufo" class="ufo" href="game.html" aria-label="シューティングゲーム" hidden>
+                            <svg class="ufo__body" width="72" height="33" viewBox="0 0 24 11" aria-hidden="true">
+                                <path fill="#CBD3E8" d="M10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1z"/>
+                                <path fill="#FFFFFF" d="M9 1h1v1h-1zM8 2h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1z"/>
+                                <path fill="#7BD389" d="M11 2h1v1h-1zM12 2h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1z"/>
+                                <path fill="#C9D2E3" d="M5 4h1v1h-1zM6 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1z"/>
+                                <path fill="#E6EBF4" d="M3 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1z"/>
+                                <path fill="#8E9BB5" d="M1 6h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1z"/>
+                                <path fill="#6F7C98" d="M1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1z"/>
+                                <path fill="#4E5A75" d="M3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1z"/>
+                                <path fill="#3A4560" d="M6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1z"/>
+                                <path fill="#FFD34D" d="M3 6h1v1h-1zM4 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1z"/>
+                                <path fill="#FF8A5B" d="M8 6h1v1h-1zM9 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1z"/>
+                                <path fill="#FFE89A" d="M10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1z"/>
+                                <path fill="#2A3247" d="M9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM8 1h1v1h-1zM15 1h1v1h-1zM7 2h1v1h-1zM16 2h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM2 5h1v1h-1zM21 5h1v1h-1zM0 6h1v1h-1zM23 6h1v1h-1zM0 7h1v1h-1zM23 7h1v1h-1zM2 8h1v1h-1zM21 8h1v1h-1zM5 9h1v1h-1zM18 9h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1z"/>
+                            </svg>
+                            <span class="ufo__beam" aria-hidden="true"></span>
+                        </a>
                     </div>
                 </div>
-                <div>
-                    <h1 class="text-3xl md:text-4xl font-extrabold mb-3 tracking-widest">添田 悠介</h1>
-                    <p class="opacity-90 mb-6 font-bold text-lg">デバイス開発エンジニア / 大学院生 (材料工学)</p>
-                    <p class="leading-loose text-lg font-medium">
-                        東京科学大学大学院にて材料工学を専攻しつつ、ロボットコンテストに出場したり、フリーランスとしてデバイス開発を行ったりしています。<br>
-                        ハードウェアの設計・制御から、Pythonを用いたデータ解析、GUI開発まで、ゼロから複雑なシステムを構築することを得意としています。
-                    </p>
+
+                <div class="card about-card">
+                    <button type="button" id="dot-toggle" class="profile-photo" aria-pressed="false" aria-label="ドット絵に切り替える">
+                        <img src="fig/home/profile-modern.jpg" data-dot-src="fig/home/profile-retro.png" alt="添田 悠介の写真" width="200" height="267">
+                    </button>
+                    <div class="about-card__text">
+                        <h1>添田 悠介</h1>
+                        <p class="about-card__role">デバイス開発エンジニア / 大学院生 (材料工学)</p>
+                        <p>東京科学大学大学院にて材料工学を専攻しつつ、ロボットコンテストに出場したり、フリーランスとしてデバイス開発を行ったりしています。ハードウェアの設計・制御から、Python を用いたデータ解析、GUI 開発まで、ゼロから複雑なシステムを構築することを得意としています。</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="skills">
-            <h2 class="text-2xl font-bold custom-title mb-6">SKILLS</h2>
-            <div class="flex flex-wrap gap-4">
-                <span class="custom-badge">KiCAD (回路設計)</span>
-                <span class="custom-badge">Fusion 360 (機械設計)</span>
-                <span class="custom-badge">Python</span>
-                <span class="custom-badge">C / C++</span>
-                <span class="custom-badge">Blender</span>
-                <span class="custom-badge">ハードウェア制御</span>
-                <span class="custom-badge">データ解析</span>
-            </div>
-        </section>
+        <div class="container">
 
-        <section id="history">
-            <h2 class="text-2xl font-bold custom-title mb-6">HISTORY</h2>
-            <div class="custom-card p-8 space-y-6">
-                <div class="flex flex-col md:flex-row gap-2 md:gap-8 border-b border-gray-300 pb-4 last:border-0 last:pb-0 font-medium">
-                    <div class="font-bold opacity-80 whitespace-nowrap w-32">2026年 4月</div>
-                    <div class="leading-relaxed">東京科学大学大学院 へ進学</div>
-                </div>
-                <div class="flex flex-col md:flex-row gap-2 md:gap-8 border-b border-gray-300 pb-4 last:border-0 last:pb-0 font-medium">
-                    <div class="font-bold opacity-80 whitespace-nowrap w-32">2026年 3月</div>
-                    <div class="leading-relaxed">個人事業主として開業。<br>本格的なデバイス開発の受託やアシスタント業務の契約管理を開始。</div>
-                </div>
-                <div class="flex flex-col md:flex-row gap-2 md:gap-8 border-b border-gray-300 pb-4 last:border-0 last:pb-0 font-medium">
-                    <div class="font-bold opacity-80 whitespace-nowrap w-32">2026年 2月</div>
-                    <div class="leading-relaxed">東京科学大学 材料工学科 森川研究室にて卒業論文執筆。<br>「曲率制御型熱プローブを用いた熱拡散率測定（TWA法）」の研究に従事。</div>
-                </div>
-                <div class="flex flex-col md:flex-row gap-2 md:gap-8 border-b border-gray-300 pb-4 last:border-0 last:pb-0 font-medium">
-                    <div class="font-bold opacity-80 whitespace-nowrap w-32">2022年 4月</div>
-                    <div class="leading-relaxed">東京科学大学（旧東京工業大学） 入学</div>
-                </div>
-            </div>
-        </section>
+            <section id="skills" class="section">
+                <div class="section-heading"><h2>SKILLS</h2></div>
+                <ul class="skill-list">
+                    <li>KiCAD (回路設計)</li>
+                    <li>Fusion 360 (機械設計)</li>
+                    <li>Python</li>
+                    <li>C / C++</li>
+                    <li>Blender</li>
+                    <li>ハードウェア制御</li>
+                    <li>データ解析</li>
+                </ul>
+            </section>
 
-        <section id="projects">
-            <h2 class="text-2xl font-bold custom-title mb-8">PROJECTS</h2>
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
-        </section>
+            <section id="history" class="section">
+                <div class="section-heading"><h2>HISTORY</h2></div>
+                <ol class="card history-list">
+                    <li><span class="history-list__date">2026年 11月</span><span>技育展 2026 の決勝に進出。Petit Terra を発表</span></li>
+                    <li><span class="history-list__date">2026年 9月</span><span>Maker Faire Tokyo 2026 に Petit Terra を出展</span></li>
+                    <li><span class="history-list__date">2026年 4月</span><span>東京科学大学大学院 へ進学</span></li>
+                    <li><span class="history-list__date">2026年 3月</span><span>個人事業主として開業。本格的なデバイス開発の受託やアシスタント業務の契約管理を開始。</span></li>
+                    <li><span class="history-list__date">2022年 4月</span><span>東京科学大学（旧東京工業大学） 入学</span></li>
+                </ol>
+            </section>
 
-        <section id="memos">
-            <h2 class="text-2xl font-bold custom-title mb-6">備忘録</h2>
-            <div class="custom-card p-8 space-y-0">
-                <div class="border-b border-gray-300 pb-4 last:border-0 last:pb-0">
-                    <a href="memos/raspberry-pi5-ubuntu-ssh-wired.html"
-                       class="block font-bold text-lg tracking-wide hover:opacity-60 transition-opacity">
-                        Raspberry Pi 5（Ubuntu 24.04 Server）有線LANでのSSH接続設定
-                    </a>
-                </div>
-                <div class="border-b border-gray-300 pb-4 pt-4 last:border-0 last:pb-0">
-                    <a href="memos/raspberry-pi5-ubuntu-ssh-key-auth.html"
-                       class="block font-bold text-lg tracking-wide hover:opacity-60 transition-opacity">
-                        Raspberry Pi 5（Ubuntu 24.04）SSH鍵認証セットアップ備忘録
-                    </a>
-                </div>
-                <div class="border-b border-gray-300 pb-4 pt-4 last:border-0 last:pb-0">
-                    <a href="memos/raspberry-pi5-ubuntu-wifi-netplan-multi-ap.html"
-                       class="block font-bold text-lg tracking-wide hover:opacity-60 transition-opacity">
-                        Raspberry Pi 5（Ubuntu 24.04）Wi-Fi自動接続設定（複数AP）
-                    </a>
-                </div>
-                <div class="border-b border-gray-300 pb-4 pt-4 last:border-0 last:pb-0">
-                    <a href="memos/raspberry-pi5-ubuntu-ros2-jazzy-setup.html"
-                       class="block font-bold text-lg tracking-wide hover:opacity-60 transition-opacity">
-                        ROS 2 Jazzy 開発の基本手順書（Pythonノード編）
-                    </a>
-                </div>
-            </div>
-        </section>
+            <section id="projects" class="section">
+                <div class="section-heading"><h2>PROJECTS</h2></div>
+                <div id="projects-grid" class="project-grid"></div>
+            </section>
 
+            <section id="memos" class="section section--last">
+                <div class="section-heading"><h2>MEMO</h2></div>
+                <ul class="card memo-list">
+                    <li><a href="memos/raspberry-pi5-ubuntu-ssh-wired.html"><span>Raspberry Pi 5（Ubuntu 24.04 Server）有線LANでのSSH接続設定</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+                    <li><a href="memos/raspberry-pi5-ubuntu-ssh-key-auth.html"><span>Raspberry Pi 5（Ubuntu 24.04）SSH鍵認証セットアップ備忘録</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+                    <li><a href="memos/raspberry-pi5-ubuntu-wifi-netplan-multi-ap.html"><span>Raspberry Pi 5（Ubuntu 24.04）Wi-Fi自動接続設定（複数AP）</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+                    <li><a href="memos/raspberry-pi5-ubuntu-ros2-jazzy-setup.html"><span>ROS 2 Jazzy 開発の基本手順書（Pythonノード編）</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+                </ul>
+            </section>
+
+        </div>
     </main>
 
-    <footer class="text-center py-8 opacity-80 font-bold tracking-widest border-t-2" style="border-color: var(--border-color);">
-        <p class="text-sm">&copy; YUSUKE SOEDA. ALL RIGHTS RESERVED.</p>
+    <footer class="site-footer">
+        <p>&copy; YUSUKE SOEDA. ALL RIGHTS RESERVED.</p>
     </footer>
 
-    <script src="js/theme.js" defer></script>
+    <script src="js/home.js" defer></script>
     <script src="js/projects.js" defer></script>
-    <script src="js/secret-game-trigger.js" defer></script>
 
 </body>
 </html>

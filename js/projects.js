@@ -1,81 +1,95 @@
+// data/projects.json から PROJECTS のカードを作る。カード全体が記事へのリンク
 (function () {
-  function buildCard(item) {
-    const a = document.createElement('a');
-    a.href = item.href;
-    a.className =
-      'custom-card is-hoverable cursor-pointer flex flex-col overflow-hidden block';
+  'use strict';
 
-    const media = document.createElement('div');
-    media.className =
-      'w-full shrink-0 aspect-[4/3] custom-border-b relative bg-white overflow-hidden';
-
-    const imgModern = document.createElement('img');
-    imgModern.src = item.thumbModern;
-    imgModern.alt = item.title;
-    imgModern.className =
-      'img-modern absolute inset-0 w-full h-full object-cover';
-
-    var hasRetro =
-      item.thumbRetro && String(item.thumbRetro).trim() !== '';
-    if (!hasRetro) {
-      media.classList.add('thumb-retro-pending');
-    }
-
-    media.appendChild(imgModern);
-    if (hasRetro) {
-      const imgRetro = document.createElement('img');
-      imgRetro.src = item.thumbRetro;
-      imgRetro.alt = item.title;
-      imgRetro.className =
-        'img-retro absolute inset-0 w-full h-full object-cover';
-      media.appendChild(imgRetro);
-    }
-
-    const body = document.createElement('div');
-    body.className = 'p-6';
-
-    const h3 = document.createElement('h3');
-    h3.className = 'text-xl font-bold mb-3';
-    h3.textContent = item.title;
-
-    const p = document.createElement('p');
-    p.className = 'opacity-90 leading-relaxed text-sm font-medium';
-    p.textContent = item.summary;
-
-    body.appendChild(h3);
-    body.appendChild(p);
-
-    a.appendChild(media);
-    a.appendChild(body);
-    return a;
+  function hasDotArt(project) {
+    return Boolean(project.thumbRetro && String(project.thumbRetro).trim() !== '');
   }
 
-  function run() {
+  // 写真は 4:3 に切りそろえてある。枠からわずかにずれる分は CSS の object-fit: cover で切る。
+  // ドット絵があるものは data-dot-src に入れておき、js/home.js が切り替える
+  function buildThumbnail(project) {
+    const frame = document.createElement('div');
+    frame.className = 'project-card__thumb';
+
+    const img = document.createElement('img');
+    img.alt = ''; // カードの題名を読み上げるので、画像の説明は重ねない
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.dataset.photoSrc = project.thumbModern;
+
+    const showDotArt = hasDotArt(project) && document.body.classList.contains('is-dot');
+    if (hasDotArt(project)) {
+      frame.classList.add('has-dot-art');
+      img.dataset.dotSrc = project.thumbRetro;
+    }
+    img.src = showDotArt ? project.thumbRetro : project.thumbModern;
+
+    frame.appendChild(img);
+    return frame;
+  }
+
+  function buildBadges(badges) {
+    const row = document.createElement('p');
+    row.className = 'project-card__badges';
+    badges.forEach(function (text) {
+      const badge = document.createElement('span');
+      badge.textContent = text;
+      row.appendChild(badge);
+    });
+    return row;
+  }
+
+  function buildCard(project) {
+    const card = document.createElement('a');
+    card.className = 'card project-card';
+    card.href = project.href;
+
+    const body = document.createElement('div');
+    body.className = 'project-card__body';
+
+    const title = document.createElement('h3');
+    title.textContent = project.title;
+    body.appendChild(title);
+
+    const summary = document.createElement('p');
+    summary.textContent = project.summary;
+    body.appendChild(summary);
+
+    if (Array.isArray(project.badges) && project.badges.length > 0) {
+      body.appendChild(buildBadges(project.badges));
+    }
+
+    card.appendChild(buildThumbnail(project));
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderProjects() {
     const grid = document.getElementById('projects-grid');
     if (!grid) return;
 
     fetch('data/projects.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('Failed to load projects: ' + r.status);
-        return r.json();
+      .then(function (response) {
+        if (!response.ok) throw new Error('Failed to load projects: ' + response.status);
+        return response.json();
       })
       .then(function (data) {
-        var list = data.projects;
-        if (!Array.isArray(list)) return;
+        if (!Array.isArray(data.projects)) return;
         grid.replaceChildren();
-        list.forEach(function (item) {
-          if (!item.href || !item.title) return;
-          grid.appendChild(buildCard(item));
+        data.projects.forEach(function (project) {
+          if (!project.href || !project.title) return;
+          grid.appendChild(buildCard(project));
         });
       })
-      .catch(function (e) {
-        console.error(e);
+      .catch(function (error) {
+        console.error(error);
       });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', run);
+    document.addEventListener('DOMContentLoaded', renderProjects);
   } else {
-    run();
+    renderProjects();
   }
 })();

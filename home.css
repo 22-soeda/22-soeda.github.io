@@ -1,0 +1,610 @@
+@charset "UTF-8";
+
+/* =========================================
+   トップページ専用。サブページは style.css のまま。
+   青は群青 #4462AD ひとつ。淡い青はすべて群青を白に混ぜた色。
+========================================= */
+
+:root {
+    --gunjo: #4462AD;
+    --gunjo-6: #F4F6FA;   /* 群青 6%：ABOUT ME の帯、写真の余白 */
+    --gunjo-12: #E9ECF5;  /* 群青 12%：スキルの札の地 */
+    --gunjo-14: #E5E9F4;  /* 群青 14%：区切り線 */
+    --gunjo-25: #D0D8EA;  /* 群青 25%：文字選択 */
+    --ink: #161B2E;
+    --body-text: #30364A;
+
+    --heading-font: 'BIZ UDPGothic', sans-serif;
+    --heading-weight: 700;
+    --heading-line-width: 2px;
+    --heading-line-color: var(--gunjo);
+    --card-border: 2px solid var(--gunjo);
+    --divider: 1px solid var(--gunjo-14);
+    --radius: 16px;
+    --photo-radius: 12px;
+    --chip-radius: 999px;
+    --chip-border: 0;
+    --shadow: 0 10px 30px rgba(18, 20, 26, 0.07);
+}
+
+/* ドット絵モード：写真をクリックで切り替わる */
+body.is-dot {
+    --heading-font: 'DotGothic16', sans-serif;
+    --heading-weight: 400;
+    --heading-line-width: 4px;
+    --heading-line-color: var(--ink);
+    --card-border: 3px solid var(--ink);
+    --divider: 3px solid var(--ink);
+    --radius: 0;
+    --photo-radius: 0;
+    --chip-radius: 0;
+    --chip-border: 2px solid var(--ink);
+    --shadow: none;
+}
+
+/* =========================================
+   基本
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    margin: 0;
+    /* UFO は画面の左の外から飛んでくるので、横にはみ出した分を切る */
+    overflow-x: clip;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+::selection {
+    background: var(--gunjo-25);
+    color: var(--ink);
+}
+
+a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gunjo);
+    outline-offset: 3px;
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.card {
+    background: #FFFFFF;
+    border: var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   ヘッダー・フッター
+========================================= */
+
+.site-header {
+    background: var(--gunjo);
+}
+
+body.is-dot .site-header {
+    border-bottom: 3px solid var(--ink);
+}
+
+/* スマホではナビが 2 行に折れるので、固定するのは広い画面だけ */
+@media (min-width: 720px) {
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+    }
+}
+
+.site-header__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px clamp(20px, 4vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 28px;
+}
+
+.site-header__name {
+    padding: 8px 0;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-weight: var(--heading-weight);
+    font-size: 20px;
+    letter-spacing: 0.12em;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+}
+
+.site-nav a {
+    padding: 10px 0;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    text-decoration: underline;
+}
+
+.site-footer {
+    background: var(--gunjo);
+    color: #FFFFFF;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* =========================================
+   見出し：両脇に線
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 0 28px;
+}
+
+.section-heading::before,
+.section-heading::after {
+    content: "";
+    flex: 1 1 0;
+    height: var(--heading-line-width);
+    background: var(--heading-line-color);
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-weight: var(--heading-weight);
+    font-size: 26px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+}
+
+.section {
+    padding-top: 88px;
+}
+
+.section--last {
+    padding-bottom: 96px;
+}
+
+/* =========================================
+   ABOUT ME
+========================================= */
+
+.about {
+    background: var(--gunjo-6);
+    border-bottom: var(--divider);
+}
+
+.about__inner {
+    padding-top: 64px;
+    padding-bottom: 72px;
+}
+
+.about-card {
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 40px;
+}
+
+.about-card__text {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.about-card h1 {
+    margin: 0 0 6px;
+    font-family: var(--heading-font);
+    font-weight: var(--heading-weight);
+    font-size: 42px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+}
+
+.about-card__role {
+    margin: 0 0 20px;
+    color: var(--gunjo);
+    font-weight: 700;
+}
+
+.about-card__text p:last-child {
+    max-width: 36em;
+    margin: 0;
+}
+
+/* 写真そのものがドット絵の切り替えボタン（隠し要素なので見た目はボタンにしない） */
+.profile-photo {
+    flex: 0 0 auto;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    line-height: 0;
+    cursor: pointer;
+    border-radius: var(--photo-radius);
+}
+
+.profile-photo img {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--photo-radius);
+}
+
+body.is-dot .profile-photo img {
+    border: 3px solid var(--ink);
+    box-sizing: border-box;
+}
+
+body.is-dot img[data-dot-src] {
+    image-rendering: pixelated;
+}
+
+/* ドット絵への切り替えの動き（js/home.js の switchDotModeWithReveal）。
+   ブラウザ標準のクロスフェードは止めて、円の広がりだけで入れ替える */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* 戻るときは、縮んでいくドット絵の画面を上に重ねる */
+.is-leaving-dot::view-transition-old(root) {
+    z-index: 1;
+}
+
+/* =========================================
+   ABOUT ME のドット文字と UFO（ドット絵モードだけ）
+   O・U と、E のうち F の部分をドラッグして「UFO」と並べると UFO が来る
+========================================= */
+
+.pixel-title {
+    display: none;
+}
+
+body.is-dot .pixel-title {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    width: 176px;
+    height: 28px;
+    margin: 8px 0;
+    color: var(--ink);
+}
+
+/* ドット絵モードでは文字の見出しを画面から隠し、読み上げにだけ残す */
+body.is-dot .about__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.pixel-title svg {
+    display: block;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+}
+
+.pixel-title__fixed {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* 指でつかみやすいように、文字の周りに 6px の余白をとる */
+.ufo-letter {
+    position: absolute;
+    top: -6px;
+    left: calc(var(--home-x) - 6px);
+    z-index: 3;
+    padding: 6px;
+    line-height: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.ufo-letter.is-dragging {
+    z-index: 4;
+    cursor: grabbing;
+}
+
+.ufo:not([hidden]) {
+    display: block;
+}
+
+/* 固定ヘッダー（z-index: 40）より手前を飛ぶ */
+.ufo {
+    position: absolute;
+    z-index: 50;
+    width: 72px;
+    line-height: 0;
+    transform: translateX(-130vw);
+    transition: transform 1.6s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+.ufo.is-arrived {
+    transform: none;
+}
+
+.ufo__body {
+    shape-rendering: crispEdges;
+    animation: ufo-bob 1.6s ease-in-out infinite;
+}
+
+.ufo__beam {
+    display: block;
+    width: 72px;
+    height: 36px;
+    margin-top: 1px;
+    background: rgba(255, 211, 77, 0.38);
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease 1.4s;
+}
+
+.ufo.is-arrived .ufo__beam {
+    opacity: 1;
+}
+
+@keyframes ufo-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ufo { transition: none; }
+    .ufo__body { animation: none; }
+    .ufo__beam { transition: none; }
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-list li {
+    padding: 8px 18px;
+    background: var(--gunjo-12);
+    color: var(--gunjo);
+    border: var(--chip-border);
+    border-radius: var(--chip-radius);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* =========================================
+   HISTORY
+========================================= */
+
+.history-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px clamp(20px, 3vw, 36px);
+}
+
+.history-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 28px;
+    padding: 18px 0;
+    border-bottom: var(--divider);
+}
+
+.history-list li:last-child {
+    border-bottom: 0;
+}
+
+.history-list li > span:last-child {
+    flex: 1 1 360px;
+    min-width: 0;
+}
+
+.history-list__date {
+    flex: 0 0 9em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gunjo);
+    font-weight: 700;
+}
+
+.history-list__date::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    background: var(--gunjo);
+    border-radius: var(--chip-radius);
+}
+
+/* =========================================
+   PROJECTS（カードは js/projects.js が data/projects.json から作る）
+========================================= */
+
+.project-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.project-card {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+}
+
+/* 写真は 4:3 の枠に全体を収める。縦長の写真も切らない */
+.project-card__thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--gunjo-6);
+    border-bottom: var(--card-border);
+}
+
+body.is-dot .project-card__thumb.has-dot-art {
+    background: #FFFFFF;
+}
+
+.project-card__thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card__body {
+    padding: 22px 24px 26px;
+}
+
+.project-card__body h3 {
+    margin: 0 0 10px;
+    font-family: var(--heading-font);
+    font-weight: var(--heading-weight);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.project-card__body p {
+    margin: 0;
+    color: var(--body-text);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* .project-card__body p の margin: 0 に負けないよう、親から指定する */
+.project-card__body .project-card__badges {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-card__badges span {
+    padding: 3px 12px;
+    background: var(--gunjo);
+    color: #FFFFFF;
+    border: var(--chip-border);
+    border-radius: var(--chip-radius);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card { transition: none; }
+    .project-card:hover { transform: none; }
+}
+
+/* =========================================
+   MEMO
+========================================= */
+
+.memo-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px clamp(20px, 3vw, 36px);
+}
+
+.memo-list li {
+    border-bottom: var(--divider);
+}
+
+.memo-list li:last-child {
+    border-bottom: 0;
+}
+
+.memo-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.memo-list svg {
+    flex: 0 0 auto;
+    fill: none;
+    stroke: var(--gunjo);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
